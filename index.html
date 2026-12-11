@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Mobile-friendly scaling. viewport-fit=cover lets the page use the full phone screen. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Coffee Corner: brew ideas, build connections. A business networking community for founders, investors, mentors and builders." />
+    <title>Coffee Corner</title>
+  </head>
+  <body>
+    <!-- React mounts the whole app here. -->
+    <div id="root"></div>
+    <noscript>Coffee Corner needs JavaScript enabled.</noscript>
+    <!-- If the app fails to start (for example index.html was opened by double-click), show a help message after 2 seconds. -->
+    <script>
+      setTimeout(function () {
+        var r = document.getElementById('root');
+        if (r && !r.children.length) {
+          r.innerHTML = '<div style="font-family:system-ui;max-width:32rem;margin:15vh auto;padding:0 1.25rem;color:#30251F"><h1>الصفحة ما اشتغلتش</h1><p>الملف ده لازم يتفتح من خلال سيرفر، مش بالضغط على index.html. افتح Terminal جوه فولدر المشروع وشغّل:</p><pre style="background:#F4EBDD;padding:12px;border-radius:10px">npm install\nnpm run dev</pre><p>وبعدها افتح الرابط اللي هيظهر (http://localhost:5173).</p></div>';
+        }
+      }, 2000);
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

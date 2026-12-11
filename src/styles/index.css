@@ -1,0 +1,71 @@
+/* Loads Tailwind CSS and the two self-hosted fonts (Outfit for headings, Inter for body). */
+@import "tailwindcss";
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/inter";
+
+/* Brand palette (official). Never use these hex values outside this file. */
+:root {
+  --cc-espresso: #30251F;
+  --cc-coffee: #76543C;
+  --cc-caramel: #C99B6B;
+  --cc-cream: #F4EBDD;
+  --cc-white: #FFFCF7;
+  --cc-sage: #82947A;
+}
+
+/* Tokens exposed to Tailwind. Components use the semantic names. */
+@theme inline {
+  /* Raw brand colours made available as Tailwind classes (bg-espresso, text-coffee ...). */
+  --color-espresso: var(--cc-espresso);
+  --color-coffee: var(--cc-coffee);
+  --color-caramel: var(--cc-caramel);
+  --color-cream: var(--cc-cream);
+  --color-softwhite: var(--cc-white);
+  --color-sage: var(--cc-sage);
+
+  /* Main brand colour: primary buttons and active items (Coffee Brown). */
+  --color-primary: var(--cc-coffee);
+  /* Darker hover colour for primary buttons (Espresso). */
+  --color-primary-strong: var(--cc-espresso);
+  /* Accent colour for highlights, XP and secondary buttons (Caramel). */
+  --color-secondary: var(--cc-caramel);
+  /* Page background (Warm Cream). */
+  --color-background: var(--cc-cream);
+  /* Cards and inputs background (Soft White). */
+  --color-surface: var(--cc-white);
+  /* Main text colour (Espresso). */
+  --color-text: var(--cc-espresso);
+  /* Softer text for hints and descriptions (Espresso mixed 68% with cream). */
+  --color-muted: color-mix(in srgb, var(--cc-espresso) 68%, var(--cc-cream));
+  /* Thin borders (Espresso mixed 14% with cream). */
+  --color-border: color-mix(in srgb, var(--cc-espresso) 14%, var(--cc-cream));
+  /* Success and growth colour (Sage Green). */
+  --color-success: var(--cc-sage);
+
+  /* Heading font (Outfit) and body font (Inter), each with a fallback. */
+  --font-heading: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Corner roundness: cards 14px, form controls 10px. */
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  /* The one soft shadow used on raised cards. */
+  --shadow-soft: 0 1px 2px color-mix(in srgb, var(--cc-espresso) 8%, transparent),
+    0 8px 20px -12px color-mix(in srgb, var(--cc-espresso) 22%, transparent);
+}
+
+@layer base {
+  /* Smooth scrolling to #sections, with space for the sticky header. */
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { background: var(--color-background); color: var(--color-text); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.015em; text-wrap: balance; }
+  /* Visible keyboard focus ring for accessibility. */
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 4px; }
+  /* Turns off animations for people who ask their device for less motion. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
